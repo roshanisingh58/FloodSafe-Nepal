@@ -387,3 +387,29 @@ def alerts():
     names = ", ".join(dict.fromkeys(e["nm"] or e["hw"] for e in soon[:3])) or "none"
     return dict(likely_soon=len(soon), roads=[e["id"] for e in soon[:50]],
                 message=f"Flood alert: rain {ST['I']:.0f} mm/h. {len(soon)} roads may flood within 30 min. Avoid: {names}. Open FloodSafe for a safer route. Follow official instructions.")
+
+
+@app.get("/")
+def root():
+    """Friendly landing page for the API root."""
+    return {
+        "message": "FloodSafe Nepal API is running",
+        "status": "ok",
+        "docs": "/docs",
+        "health": "/health",
+        "endpoints": [
+            "/api/city",
+            "/api/facilities",
+            "/api/shelters",
+            "/api/risk",
+            "/api/rain/live",
+            "/api/alerts",
+            "/api/chokepoints",
+        ],
+    }
+
+
+@app.get("/health")
+def health():
+    """Lightweight health-check endpoint for deployment platforms."""
+    return {"status": "ok", "service": "FloodSafe Nepal API"}
